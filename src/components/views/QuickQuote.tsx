@@ -45,7 +45,27 @@ import {
   type QuoteProjectInfo,
   type QuoteDiscount,
 } from "@/data/quoteTemplateData";
+import { PRICE_DATABASE, WORK_CATEGORIES, PROJECT_TYPES } from "@/data/mockData";
 import { cn } from "@/lib/utils";
+
+type Tier = "low" | "mid" | "high";
+
+interface QuoteItem {
+  id: string;
+  name: string;
+  unit: string;
+  qty: number;
+  unitPrice: number;
+  total: number;
+  categoryId: string;
+  tier: Tier;
+}
+
+const TIER_CONFIG: Record<Tier, { label: string; color: string; bg: string }> = {
+  low: { label: "低價", color: "#00C2A8", bg: "rgba(0,194,168,0.12)" },
+  mid: { label: "中價", color: "#F5A623", bg: "rgba(245,166,35,0.12)" },
+  high: { label: "高價", color: "#FF5C5C", bg: "rgba(255,92,92,0.12)" },
+};
 
 type ViewMode = "edit" | "preview";
 type Tab = "items" | "info" | "terms" | "payment";
